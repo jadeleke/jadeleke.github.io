@@ -75,6 +75,7 @@ async function unavailablePage() {
 async function publicNavigation(request, url) {
   try {
     const response = await fetch(request);
+    if (response.status === 404) return unavailablePage();
     if (response.ok && PUBLIC_PAGES.has(url.pathname) && !url.search) await store(request, response);
     return response;
   } catch (_) {
