@@ -554,3 +554,17 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-mo
   .resume-page .card p, .resume-page .card li { font-size: 10pt; color: #333; }
   .resume-page .resume-pill { font-size: 9pt; color: #333; border-color: #bfc9be; background: #f4f5f0; }
 }
+
+/* Keep the three research topics aligned across both public research views. */
+.research-home .focus-card { display: flex; flex-direction: column; gap: .8rem; padding: 1.5rem; }
+.research-home .focus-card h3 { margin: 0; }
+.research-home .focus-card p { max-width: 36ch; }
+.research-home .focus-card h3::after { content: " ↗"; color: var(--accent); }
+.research-topics { gap: clamp(.8rem, 2vw, 1.5rem); margin-block: 2rem; }
+.research-topics .card { margin: 0; scroll-margin-top: 6rem; }
+.research-topics h3 { margin-bottom: .75rem; }
+.research-page .section-lead { max-width: 68ch; }
+@media (max-width: 700px) {
+  .research-home .focus-card { padding: 1.2rem 0; }
+  .research-topics { grid-template-columns: 1fr; }
+}

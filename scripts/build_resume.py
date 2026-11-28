@@ -105,9 +105,8 @@ def build():
     skills = [node.text() for node in resume.by_id("skills").descendants(cls="resume-pill")]
     projects = json.loads((ROOT / "data" / "featured.json").read_text(encoding="utf-8"))
     projects = [next(p for p in projects if p["title"] == title) for title in ["OpenMed MLOps", "terraform-docker-nginx-app"]]
-    interests = research.descendants(cls="research-interests")
-    interests = [node.text() for group in interests for node in group.descendants("li")]
-    assert len(roles) == 3 and len(education) == 3 and len(interests) == 10
+    topics = research.descendants(cls="research-topics")[0].descendants("section")
+    assert len(roles) == 3 and len(education) == 3 and topics
     assert "Database Administrator" in summary.text() and "PhD" in education[0].text()
 
     f = fonts()
@@ -161,17 +160,12 @@ def build():
     story += heading("Core tooling")
     story.append(p(" | ".join(skills), "small"))
     story += [PageBreak(), p("JOSEPH ADELEKE / RESEARCH & FOUNDATIONS", "label"), p("Research & foundations", "title")]
-    story += [p("Cloud Computing and Distributed Systems", "role"),
-              p("Uncertainty-Aware Workflow Scheduling, Statistical Risk Control, and Cloud Resource Optimisation", "body"),
+    story += [p("Blockchain and Smart Contracts", "role"),
               p("Research interests and direction", "meta"),
-              p("My research interests connect cloud computing, distributed systems, statistical learning, and optimisation. I am interested in reliable, cost-efficient workflow scheduling under uncertain execution conditions, combining mathematical modelling, statistical methods, and experimental systems evaluation.")]
-    # Six compact thematic lines retain the full direction without implying completed contributions.
-    for text in ["Scientific workflow and DAG-based task scheduling; deadlines and cost efficiency.",
-                 "Uncertainty quantification, runtime uncertainty, model misspecification, and performance modelling.",
-                 "Distribution-free statistical risk control and conformal prediction.",
-                 "Resource allocation, admission control, queueing, and service reliability.",
-                 "Reliable cloud systems and applied ML for resource management."]:
-        story.append(p("- " + text, "bullet"))
+              p("I study how to test smart contract behaviour and evaluate whether results hold in production. My background in Linux, databases and DevOps informs the operational side of this work.")]
+    for topic in topics:
+        story.append(p(topic.descendants("h3")[0].text(), "meta"))
+        story.append(p(topic.descendants("p")[0].text(), "body"))
     story += heading("Education")
     for entry in education:
         block = [p(entry.descendants("h3")[0].text(), "role"), p(entry.descendants("span")[0].text(), "meta")]
