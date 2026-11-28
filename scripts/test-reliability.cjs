@@ -246,7 +246,7 @@ const server = http.createServer((request, response) => {
     data = await workerPage.evaluate(() => fetch('/data/featured.json').then(response => response.json()));
     check(data[0].description === updated[0].description, 'Last valid project data remains available offline.');
     const research = await workerPage.goto(`${origin}/research.html`);
-    check(research.status() === 200 && (await workerPage.locator('h1').textContent()).includes('Cloud Computing'), 'Public research navigation works offline.');
+    check(research.status() === 200 && (await workerPage.locator('h1').textContent()).includes('Blockchain'), 'Public research navigation works offline.');
     const resume = await workerPage.goto(`${origin}/resume.html`);
     check(resume.status() === 200 && await workerPage.locator('#print-resume').count() > 0, 'An unvisited resume route loads its precached page and controls offline.');
     check(await workerPage.evaluate(() => document.documentElement.classList.contains('nav-ready')), 'Shared versioned scripts initialise on the unvisited offline resume route.');
