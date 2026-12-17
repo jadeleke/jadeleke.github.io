@@ -1,2 +1,60 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Research Ledger · PhD workspace</title><link rel="stylesheet" href="style.css?v=2"><body><aside><div class="brand"><b>▦</b> Research Ledger</div><small>WORKSPACE</small><nav id="nav"></nav><small>RESEARCH FOLDERS</small><nav id="folders"></nav><footer>● &nbsp; Saved in this browser</footer></aside><main><header><span>Research Ledger &nbsp; / &nbsp; <strong id="crumb"></strong></span><button onclick="backup()">Export workspace ↓</button></header><details class="storage"><summary>Browser storage &amp; privacy</summary><p>This page is public. Your entries stay in this browser and are not uploaded. Anyone using this browser profile and scripts on this site can access them. Clearing site data deletes them.</p><p>Exports contain all records in plain text. Keep backups secure and store confidential research in encrypted storage.</p></details><article id="page"></article></main><dialog id="dlg"><form id="form"><div class="dt"><h2 id="dt"></h2><button type="button" onclick="dlg.close()" aria-label="Close">×</button></div><div id="fields"></div><div class="actions"><button type="button" onclick="dlg.close()">Cancel</button><button class="primary">Save record</button></div></form></dialog><input hidden type="file" id="folder" webkitdirectory multiple><input hidden type="file" id="restore" accept=".json"><script src="app.js?v=2"></script></body></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Research Ledger · PhD workspace</title>
+<link rel="stylesheet" href="style.css?v=3">
+<body>
+<aside>
+<div class="brand">
+<b aria-hidden="true">▤</b> Research Ledger<button id="menu" aria-expanded="false" aria-controls="nav" onclick="toggleMenu()">Menu ☰</button>
+</div>
+<small>WORKSPACE</small>
+<nav id="nav" aria-label="Workspace">
+</nav>
+<small>RESEARCH FOLDERS</small>
+<nav id="folders" aria-label="Folders">
+</nav>
+<footer>● &nbsp; Saved in this browser</footer>
+</aside>
+<main>
+<header>
+<span>
+<strong id="crumb">
+</strong>
+</span>
+<button onclick="backup()">Export backup ↓</button>
+</header>
+<details class="storage">
+<summary>Browser storage &amp; privacy</summary>
+<p>This page is public. Your entries stay in this browser and are not uploaded. Anyone using this browser profile and scripts on this site can access them. Clearing site data deletes them.</p>
+<p>Exports contain all records in plain text. Keep backups secure and store confidential research in encrypted storage.</p>
+</details>
+<article id="page">
+</article>
+</main>
+<dialog id="dlg" aria-labelledby="dt">
+<form id="form" autocomplete="off" spellcheck="false">
+<div class="dt">
+<h2 id="dt">
+</h2>
+<button type="button" onclick="dlg.close()" aria-label="Close">×</button>
+</div>
+<div id="fields">
+</div>
+<div class="actions">
+<button type="button" onclick="dlg.close()">Cancel</button>
+<button class="primary">Save record</button>
+</div>
+</form>
+</dialog>
+<input hidden type="file" id="folder" webkitdirectory multiple>
+<input hidden type="file" id="restore" accept=".json">
+<script src="app.js?v=3">
+</script>
+</body>
+</html>
 
