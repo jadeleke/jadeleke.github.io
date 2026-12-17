@@ -323,7 +323,7 @@ main { min-height: 50vh; }
 .skill-items li { border-top: 1px solid var(--border); padding-top: 15px; display: grid; gap: 6px; }
 .skill-items strong { font-size: .86rem; font-weight: 500; }
 .skill-items span { font-size: .79rem; color: var(--muted); }
-.contact-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 70px; align-items: start; }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 70px; align-items: start; }
 .contact-layout .section-title { font-size: clamp(3rem, 5vw, 4.7rem); }
 .contact-summary { display: grid; gap: 24px; color: var(--muted); font-size: .9rem; }
 .contact-summary-list { list-style: none; display: grid; gap: 20px; }
@@ -383,7 +383,7 @@ html:not(.js) .js-only, html:not(.js) .workflow-controls, html:not(.js) .motion-
 .footer-group h2 { font: .59rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 .footer-group ul { list-style: none; display: grid; gap: 9px; }
 .footer-group a { font-size: .84rem; color: var(--text); }
-.footer-bottom { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 22px; font: .59rem var(--mono); color: var(--muted); }
+.footer-bottom { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 22px; font: .75rem var(--mono); color: var(--muted); }
 .footer-utilities { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-size: .75rem; }
 .footer-utilities a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
 .motion-toggle { min-height: 44px; font-size: .75rem; display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); color: var(--muted); }
@@ -477,7 +477,9 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-mo
   .hero-description { font-size: .94rem; max-width: 500px; }
   .hero-kicker { font-size: .58rem; }
   .hero-signature { margin-top: 30px; }
-  .hero-actions { gap: 15px 20px; }
+  .hero-actions { gap: 10px 16px; }
+  .home-hero .hero-actions > a { flex: 1 0 max-content; justify-content: center; min-height: 46px; max-width: 100%; }
+  .home-hero .hero-actions .text-link { border: 1px solid var(--border); border-radius: 8px; padding-inline: 12px; }
   .hero-actions .btn { padding-inline: 18px; gap: 15px; }
   .hero-actions .text-link { font-size: .8rem; gap: 10px; }
   .workflow-panel { width: calc(100% - 9px); box-shadow: 9px 11px 0 -1px var(--surface-alt); }
@@ -530,7 +532,7 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-mo
   .research-summary { font-size: .6rem; }
   .page-cta { padding: 25px; }
   .page-cta h2 { font-size: 1.9rem; }
-  .contact-panel { padding: 25px; }
+  .contact-panel { padding: 20px; gap: 14px; }
   .contact-links a { flex-wrap: wrap; gap: 6px; }
   .contact-links a span:last-child { text-align: left; }
   .contact-layout .section-title { font-size: 3.2rem; }
@@ -539,7 +541,9 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-mo
   .footer-intro { grid-column: 1 / -1; }
   .footer-group:last-child { grid-column: auto; }
   .footer-group:last-child ul { gap: 10px; }
-  .footer-bottom { font-size: .54rem; gap: 20px; }
+  .footer-bottom { gap: 12px; }
+  .footer-group ul { gap: 0; }
+  .footer-group a { display: flex; align-items: center; min-height: 44px; font-size: .92rem; }
   .footer-utilities { width: 100%; justify-content: space-between; }
 }
 @media print {
@@ -565,7 +569,7 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-mo
 .research-home .focus-card p { font-size: .95rem; max-width: 36ch; }
 .research-home .focus-card h3::after { content: " ↗"; color: var(--accent); }
 .research-topics { gap: clamp(.8rem, 2vw, 1.5rem); margin-block: 2rem; }
-.research-topics .card { margin: 0; scroll-margin-top: 6rem; }
+.research-topics .card { margin: 0; scroll-margin-top: 0; }
 .research-topics h3 { margin-bottom: .75rem; }
 .research-page .section-lead { max-width: 68ch; }
 @media screen {

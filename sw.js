@@ -1,7 +1,7 @@
 // Only this site's public, versioned assets belong in this cache.
 const CACHE_PREFIX = 'jadeleke-site-';
-const ASSET_VERSION = '20261217-2';
-const CACHE_NAME = `${CACHE_PREFIX}v30`;
+const ASSET_VERSION = '20261217-3';
+const CACHE_NAME = `${CACHE_PREFIX}v31`;
 const LEGACY_CACHES = new Set(['site-cache-v21', 'site-cache-v22', 'site-cache-v23', 'site-cache-v24']);
 const ASSETS = [
   '/',

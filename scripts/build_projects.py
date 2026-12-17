@@ -47,9 +47,8 @@ def build(check=False):
     end = original.index('\n      <section class="testing-section', start)
     section = '''      <section class="research-hub" aria-labelledby="applied-heading">
         <header class="section-heading" data-reveal>
-          <span class="eyebrow">01 / Selected work</span>
-          <h2 id="applied-heading" class="project-section-title">Systems, tools, and applied learning.</h2>
-          <p class="section-lead">Source-linked projects across cloud infrastructure, AI tooling, education, and applied machine learning.</p>
+          <span class="eyebrow">01 / Portfolio</span>
+          <h2 id="applied-heading" class="project-section-title">Selected projects</h2>
         </header>
         <div class="card-grid selected-project-grid">
 ''' + "\n".join(cards) + '''
