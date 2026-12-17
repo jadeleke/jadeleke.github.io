@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Joseph Adeleke — Intended PhD Specialisation</title>
+  <desc id="description">Computer Science, specialising in Blockchain Security, Adversarial Machine Learning and Formal Verification.</desc>
+  <rect width="1200" height="630" fill="#f5f3ed"/>
+  <text x="72" y="76" fill="#1c3029" font-family="Georgia, serif" font-size="50" font-style="italic" letter-spacing="-4">ja.</text>
+  <text x="148" y="66" fill="#1c3029" font-family="Arial, sans-serif" font-size="25">Joseph Adeleke</text>
+  <text x="1128" y="66" text-anchor="end" fill="#5c6860" font-family="monospace" font-size="15">JADELEKE.GITHUB.IO</text>
+  <path d="M72 108H1128" stroke="#d7dcd1"/>
+  <text x="72" y="163" fill="#34634e" font-family="monospace" font-size="17" letter-spacing="1.3">PHD STUDENT / COMPUTER SCIENCE</text>
+  <text x="72" y="238" fill="#1c3029" font-family="Georgia, serif" font-size="49">Intended PhD specialisation</text>
+  <g fill="#34634e">
+    <rect x="73" y="299" width="9" height="9"/>
+    <rect x="73" y="364" width="9" height="9"/>
+    <rect x="73" y="429" width="9" height="9"/>
+  </g>
+  <g fill="#1c3029" font-family="Arial, sans-serif" font-size="36">
+    <text x="105" y="316">Blockchain Security</text>
+    <text x="105" y="381">Adversarial Machine Learning</text>
+    <text x="105" y="446">Formal Verification</text>
+  </g>
+  <path d="M72 506H1128" stroke="#d7dcd1"/>
+  <text x="72" y="552" fill="#5c6860" font-family="Arial, sans-serif" font-size="18">DevSecOps &amp; MLOps Engineer · Database Administrator</text>
+  <text x="72" y="587" fill="#5c6860" font-family="Arial, sans-serif" font-size="17">Research interests and direction</text>
+  <text x="1128" y="587" text-anchor="end" fill="#5c6860" font-family="monospace" font-size="14">ACCRA, GHANA</text>
+</svg>

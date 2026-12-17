@@ -25,7 +25,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "assets" / "Joseph-Adeleke-current.pdf"
-UPDATED = date(2026, 11, 6)
+UPDATED = date(2026, 12, 17)
 
 
 def clean(value):
@@ -106,7 +106,10 @@ def build():
     projects = json.loads((ROOT / "data" / "featured.json").read_text(encoding="utf-8"))
     projects = [next(p for p in projects if p["title"] == title) for title in ["OpenMed MLOps", "terraform-docker-nginx-app"]]
     topics = research.descendants(cls="research-topics")[0].descendants("section")
-    assert len(roles) == 3 and len(education) == 3 and topics
+    research_field = research.descendants("h1", "section-title")[0].text()
+    specialisation = research.descendants(cls="research-specialisation")[0].text()
+    research_profile = research.by_id("research-profile").descendants("p")
+    assert len(roles) == 3 and len(education) == 3 and len(topics) == 3 and research_profile
     assert "Database Administrator" in summary.text() and "PhD" in education[0].text()
 
     f = fonts()
@@ -160,9 +163,11 @@ def build():
     story += heading("Core tooling")
     story.append(p(" | ".join(skills), "small"))
     story += [PageBreak(), p("JOSEPH ADELEKE / RESEARCH & FOUNDATIONS", "label"), p("Research & foundations", "title")]
-    story += [p("Blockchain and Smart Contracts", "role"),
-              p("Research interests and direction", "meta"),
-              p("I study how to test smart contract behaviour and evaluate whether results hold in production. My background in Linux, databases and DevOps informs the operational side of this work.")]
+    story += [p("Intended PhD specialisation", "meta"),
+              p(research_field, "role"), p(specialisation)]
+    # The first profile paragraph may repeat the specialisation already printed above.
+    story += [p(paragraph.text()) for paragraph in research_profile
+              if specialisation not in paragraph.text()]
     for topic in topics:
         story.append(p(topic.descendants("h3")[0].text(), "meta"))
         story.append(p(topic.descendants("p")[0].text(), "body"))
@@ -199,8 +204,10 @@ def build():
     reader = PdfReader(OUTPUT)
     if len(reader.pages) != 2:
         raise RuntimeError("The CV must remain two pages; review and repaginate after content changes.")
-    pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
-    for phrase in ("PhD student", "Database Administrator", "In progress", "OpenMed MLOps"):
+    pdf_text = clean("\n".join(page.extract_text() or "" for page in reader.pages))
+    for phrase in ("PhD student", "Database Administrator", "In progress", "OpenMed MLOps",
+                   "Intended PhD specialisation", "Blockchain Security",
+                   "Adversarial Machine Learning", "Formal Verification"):
         if phrase not in pdf_text:
             raise RuntimeError(f"The generated CV is missing required current profile text: {phrase}")
     print(OUTPUT)

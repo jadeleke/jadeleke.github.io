@@ -5,7 +5,7 @@ A static personal website for Joseph Adeleke, PhD student in Computer Science, D
 ## Design
 
 - Editorial paper/forest palette, light and dark themes.
-- Research-led homepage with an interactive conceptual workflow diagram.
+- Research-led homepage presenting an intended PhD specialisation in Blockchain Security, Adversarial Machine Learning and Formal Verification.
 - Dedicated research, biography, experience, education, credentials, projects, skills, writing, contact, and resume pages.
 - Progressive scroll reveals, reading progress, persistent motion pause control, and reduced-motion support.
 - Responsive keyboard navigation and readable static content without JavaScript.
@@ -50,7 +50,7 @@ Browser checks cover 320px mobile through 1440px desktop, both themes, keyboard 
 - `blog/`: permanent local articles and the existing connected publishing interface. Local articles remain available if remote posts cannot load.
 - `assets/Joseph-Adeleke-current.pdf`: the linked, current two-page CV. Historical PDFs remain archived.
 - `scripts/build_resume.py`: regenerate the current PDF from the verified web profile. Install `scripts/requirements-resume.txt` first. Update the build date when changing the document, then render and visually check both pages.
-- `assets/social-card.png`: social sharing image.
+- `assets/social-card.svg` and `assets/social-card.png`: source and rendered sharing artwork. Rebuild with `node scripts/build_social_card.cjs` after research-profile changes.
 - `sw.js`: public offline assets and network-first project metadata. When changing shared static assets, update `ASSET_VERSION` in `scripts/sync_shell.py`, increment the worker cache version, and run the shell sync; add new public offline routes to `ASSETS`.
 - `templates/header.html` and `templates/footer.html`: the shared navigation source.
 - `docs/site-review-2026-11-06.md`: review findings, fixes, and verification scope.

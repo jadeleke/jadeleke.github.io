@@ -652,9 +652,9 @@
     const description = document.getElementById('workflow-description');
     const buttons = [...explorer.querySelectorAll('button[data-workflow-mode]')];
     const modes = {
-      schedule: { title: 'Map the dependencies', description: 'Scientific workflows form a directed acyclic graph: each task must respect the outputs and ordering of the tasks before it.' },
-      risk: { title: 'Plan for uncertainty', description: 'My research interests explore runtime uncertainty and statistical risk control to support more dependable deadline-constrained scheduling.' },
-      resources: { title: 'Balance cost and capacity', description: 'Cloud resource allocation is a trade-off between cost, performance, and reliability. My research direction investigates how scheduling decisions can balance these goals.' }
+      schedule: { title: 'Blockchain Security', description: 'My research interests include vulnerabilities, attack models, and the security of smart contracts and blockchain-based systems.' },
+      risk: { title: 'Adversarial Machine Learning', description: 'My research interests include adversarial threats, model robustness, and the reliability of machine-learning methods used in security analysis.' },
+      resources: { title: 'Formal Verification', description: 'My research interests include formal specifications, correctness properties, and reasoning about software behaviour and security.' }
     };
     if (description) description.setAttribute('aria-live', 'polite');
     buttons.forEach(button => button.addEventListener('click', () => {
