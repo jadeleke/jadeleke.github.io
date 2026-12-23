@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../../js/theme.js?v=20261223-1"></script>
+  <meta name="description" content="A practical build note on Health Sentinel, an Android and FastAPI prototype that turns Health Connect data into daily wellness summaries, baseline checks, and Telegram reports.">
+  <meta name="author" content="Joseph Adeleke">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Building Health Sentinel: a small Health Connect wellness monitor | Joseph Adeleke</title>
+  <link rel="canonical" href="https://jadeleke.github.io/blog/posts/building-health-sentinel-health-connect-wellness-monitor.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/main.css?v=20261223-1">
+  <link rel="stylesheet" href="../blog.css?v=20261223-1">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta property="og:title" content="Building Health Sentinel: a small Health Connect wellness monitor | Joseph Adeleke">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Joseph Adeleke">
+  <meta property="og:image" content="https://jadeleke.github.io/assets/social-card.png?v=20261217">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="A practical build note on Health Sentinel, an Android and FastAPI prototype that turns Health Connect data into daily wellness summaries, baseline checks, and Telegram reports.">
+  <meta property="og:url" content="https://jadeleke.github.io/blog/posts/building-health-sentinel-health-connect-wellness-monitor.html">
+  <meta property="article:published_time" content="2026-07-10">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building Health Sentinel: a small Health Connect wellness monitor", "datePublished": "2026-07-10", "author": {"@type": "Person", "name": "Joseph Adeleke", "url": "https://jadeleke.github.io/"}, "mainEntityOfPage": "https://jadeleke.github.io/blog/posts/building-health-sentinel-health-connect-wellness-monitor.html", "image": "https://jadeleke.github.io/assets/social-card.png"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../../index.html" aria-label="Joseph Adeleke, home">
+        <span class="brand-icon" aria-hidden="true">ja.</span>
+        <span class="brand-name">Joseph Adeleke<small>RESEARCH &amp; ENGINEERING</small></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul id="primary-menu" class="menu">
+          <li><a href="../../research.html">Research</a></li>
+          <li><a href="../../projects.html">Work</a></li>
+          <li><a href="../../experience.html">Experience</a></li>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../blog/">Writing</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+          <li>
+            <details class="nav-explore">
+              <summary>Explore <span aria-hidden="true">+</span></summary>
+              <ul class="explore-menu">
+                <li><a href="../../resume.html">Résumé</a></li>
+                <li><a href="../../education.html">Education</a></li>
+                <li><a href="../../certificates.html">Credentials</a></li>
+                <li><a href="../../skills.html">Skills</a></li>
+                <li><a href="../../featured.html">Featured projects</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <span class="menu-toggle-box" aria-hidden="true"><span class="menu-toggle-line"></span><span class="menu-toggle-line"></span></span>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="section">
+    <div class="container post-container">
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article>
+        <header class="post-header">
+          <div class="blog-tags">
+            <span class="tag">Android</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Health Connect</span>
+            <span class="tag">Engineering</span>
+          </div>
+          <h1 class="post-title">Building Health Sentinel: a small Health Connect wellness monitor</h1>
+          <div class="post-meta">
+            <time datetime="2026-07-10">Published 10 July 2026</time>
+          </div>
+        </header>
+
+        <div class="post-content">
+<p>I shipped a small personal health project called <strong>Health Sentinel</strong>. It is not trying to be a medical product. The point is simpler: take the data my watch already sends into Android Health Connect and make it easier to review changes over time.</p>
+
+<p>The first version has two parts. The Android app is built with Kotlin, Jetpack Compose, Room, and Health Connect. It reads daily steps, sleep, heart-rate signals, body temperature where available, and oxygen saturation where available. The backend is a FastAPI service with SQLite, a deterministic scoring layer, optional OneTwo-generated explanations, and Telegram reporting.</p>
+
+<h2>Why I built it</h2>
+
+<p>Most wearable dashboards are good at showing numbers, but I wanted something more direct: did today move away from my recent baseline, and if so, which signals changed?</p>
+
+<p>Health Sentinel compares the latest day against the previous seven days. It looks at signals like resting heart rate, sleep minutes, steps, body temperature, and SpO2, then assigns a cautious status: <code>Normal</code>, <code>Watch</code>, or <code>Elevated</code>. The language is intentionally conservative. It does not diagnose anything. It just points out baseline changes that may be worth paying attention to.</p>
+
+<h2>What is in the repo</h2>
+
+<ul>
+  <li><code>app/</code> contains the Android app, including Health Connect permission handling, Room storage, dashboard/history screens, and backend upload settings.</li>
+  <li><code>backend/</code> contains the FastAPI service, protected upload endpoints, analysis routes, SQLite models, and Telegram delivery.</li>
+  <li><code>backend/app/analysis/</code> contains the baseline and scoring logic.</li>
+  <li><code>backend/tests/</code> now includes a small scoring test so the most important deterministic behavior can be checked quickly.</li>
+</ul>
+
+<h2>What changed before publishing</h2>
+
+<p>I cleaned up the public repo structure so someone landing on it can understand the project without asking for context. The README now explains the Android app, backend setup, API endpoints, validation commands, safety boundaries, and roadmap. I also added a <code>.gitignore</code> so local IDE files, virtualenvs, database files, and build output stay out of Git.</p>
+
+<p>For validation, I ran the backend unit tests and a compile check with Python 3.10. The Android project still needs Android Studio or a compatible local Gradle install because the repo does not include a Gradle wrapper yet. That is one of the next practical improvements.</p>
+
+<h2>What I like about this build</h2>
+
+<p>The useful part is not the score by itself. It is the pipeline: device data, local mobile storage, backend ingestion, repeatable baseline logic, and a report that can reach me without opening another dashboard. That is the kind of small system I enjoy building: narrow, inspectable, and honest about its limits.</p>
+
+<p>The repo is public here: <a href="https://github.com/jadeleke/Health-Sentinel" target="_blank" rel="noopener">github.com/jadeleke/Health-Sentinel</a>.</p>
+        </div>
+      </article>
+      <p class="post-comments-link"><a class="text-link" href="../post.html?slug=building-health-sentinel-health-connect-wellness-monitor#comments-section">Leave a comment <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-intro">
+          <a class="brand" href="../../index.html"><span class="brand-icon" aria-hidden="true">ja.</span><span class="brand-name">Joseph Adeleke<small>RESEARCH &amp; ENGINEERING</small></span></a>
+          <p>Blockchain security.<br>Adversarial ML &amp; formal verification.<br>Accra, Ghana.</p>
+        </div>
+        <div class="footer-group">
+          <h2>Explore</h2>
+          <ul><li><a href="../../index.html">Home</a></li><li><a href="../../about.html">About</a></li><li><a href="../../research.html">Research</a></li><li><a href="../../blog/">Writing</a></li></ul>
+        </div>
+        <div class="footer-group">
+          <h2>The practice</h2>
+          <ul><li><a href="../../projects.html">Projects</a></li><li><a href="../../featured.html">Featured work</a></li><li><a href="../../experience.html">Experience</a></li><li><a href="../../skills.html">Skills</a></li></ul>
+        </div>
+        <div class="footer-group">
+          <h2>The background</h2>
+          <ul><li><a href="../../education.html">Education</a></li><li><a href="../../certificates.html">Credentials</a></li><li><a href="../../resume.html">Résumé</a></li><li><a href="../../contact.html">Contact</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025–2026 Joseph Adeleke</p><span>BUILT WITH CURIOSITY &amp; INTENTION</span>
+        <div class="footer-utilities">
+          <a href="https://github.com/jadeleke" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+          <a href="https://www.linkedin.com/in/joseph-adeleke-msc-27b433149/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+          <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path class="pause-lines" d="M6 5v6m4-6v6"/></svg><span data-motion-label>Motion on</span></button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js?v=20261223-1" defer></script>
+  <script src="../../js/animation.js?v=20261223-1" defer></script>
+</body>
+</html>

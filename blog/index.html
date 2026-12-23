@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="../js/theme.js?v=20261217-3"></script>
+  <script src="../js/theme.js?v=20261223-1"></script>
   <meta name="description" content="Essays and notes on MLOps, DevOps, Oracle, and Linux by Joseph Adeleke.">
   <meta name="author" content="Joseph Adeleke">
   <meta name="color-scheme" content="dark light">
@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/main.css?v=20261217-3">
-  <link rel="stylesheet" href="blog.css?v=20261217-3">
+  <link rel="stylesheet" href="../css/main.css?v=20261223-1">
+  <link rel="stylesheet" href="blog.css?v=20261223-1">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta property="og:title" content="Blog | Joseph Adeleke">
   <meta property="og:type" content="website">
@@ -77,6 +77,36 @@
       </header>
 
       <div id="blog-list" class="blog-list">
+        <article class="blog-card" data-post-slug="openmed-mloopenmed-mlops-kubeflow-mlflow-kubernetesps-running-kubeflow-pipelines-and-mlflow-on-kubernetes" data-reveal>
+          <div class="blog-card-meta">
+            <span class="blog-tags"><span class="tag">MLOps</span><span class="tag">Kubeflow</span><span class="tag">MLflow</span><span class="tag">Kubernetes</span></span>
+            <time datetime="2026-07-15">15 July 2026</time>
+          </div>
+          <h2><a href="posts/openmed-mlops-kubeflow-mlflow-kubernetes.html">OpenMed MLOps: Running Kubeflow Pipelines and MLflow on Kubernetes</a></h2>
+          <p class="muted">How I built and verified a resource-conscious healthcare MLOps pipeline with Kubeflow Pipelines, MLflow, Kubernetes, and synthetic patient data.</p>
+          <a class="blog-read-more" href="posts/openmed-mlops-kubeflow-mlflow-kubernetes.html" aria-label="Read OpenMed MLOps: Running Kubeflow Pipelines and MLflow on Kubernetes">Read the field note <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="blog-card" data-post-slug="building-health-sentinel-health-connect-wellness-monitor" data-reveal>
+          <div class="blog-card-meta">
+            <span class="blog-tags"><span class="tag">Android</span><span class="tag">FastAPI</span><span class="tag">Health Connect</span><span class="tag">Engineering</span></span>
+            <time datetime="2026-07-10">10 July 2026</time>
+          </div>
+          <h2><a href="posts/building-health-sentinel-health-connect-wellness-monitor.html">Building Health Sentinel: a small Health Connect wellness monitor</a></h2>
+          <p class="muted">A practical build note on Health Sentinel, an Android and FastAPI prototype that turns Health Connect data into daily wellness summaries, baseline checks, and Telegram reports.</p>
+          <a class="blog-read-more" href="posts/building-health-sentinel-health-connect-wellness-monitor.html" aria-label="Read Building Health Sentinel: a small Health Connect wellness monitor">Read the field note <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="blog-card" data-post-slug="loop-engineering-reliable-ai-agent-loops" data-reveal>
+          <div class="blog-card-meta">
+            <span class="blog-tags"><span class="tag">AI Agents</span><span class="tag">Loop Engineering</span><span class="tag">MLOps</span><span class="tag">Automation</span></span>
+            <time datetime="2026-07-10">10 July 2026</time>
+          </div>
+          <h2><a href="posts/loop-engineering-reliable-ai-agent-loops.html">Loop Engineering: Designing Feedback Loops for Reliable AI Agents</a></h2>
+          <p class="muted">Loop engineering shifts AI work from one-off prompts to repeatable systems that trigger, act, verify, escalate, and learn from feedback.</p>
+          <a class="blog-read-more" href="posts/loop-engineering-reliable-ai-agent-loops.html" aria-label="Read Loop Engineering: Designing Feedback Loops for Reliable AI Agents">Read the field note <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
         <article class="blog-card" data-post-slug="devops-mlops-oracle-linux" data-reveal>
           <div class="blog-card-meta">
             <span class="blog-tags"><span class="tag">Platform Engineering</span><span class="tag">Databases</span></span>
@@ -132,8 +162,8 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261217-3" defer></script>
-  <script src="../js/animation.js?v=20261217-3" defer></script>
+  <script src="../js/main.js?v=20261223-1" defer></script>
+  <script src="../js/animation.js?v=20261223-1" defer></script>
   <script type="module">
     const list = document.getElementById('blog-list');
     const status = document.getElementById('blog-status');
@@ -186,7 +216,10 @@
       readMore.href = href;
       readMore.setAttribute('aria-label', `Read ${title}`);
       article.append(readMore);
-      list.append(article);
+      // Keep newest first, including posts published after this page was built.
+      const time = date && Number.isFinite(date.getTime()) ? date.getTime() : 0;
+      const older = Array.from(list.children).find(item => (Date.parse(item.querySelector('time')?.dateTime) || 0) < time);
+      list.insertBefore(article, older || null);
     }
 
     try {

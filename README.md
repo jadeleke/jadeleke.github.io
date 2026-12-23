@@ -47,7 +47,7 @@ Browser checks cover 320px mobile through 1440px desktop, both themes, keyboard 
 - `data/featured.json`: 16 source-verified curated selections. `data/repos-cache.json` and `data/repos-cache-meta.json` hold a dated public snapshot while the browser refreshes live metadata. The verified snapshot contains 44 non-fork, non-archived repositories. All matching repositories remain searchable; Show more reveals additional results.
 - `scripts/refresh_repos.py`: refresh the public GitHub snapshot.
 - `scripts/build_projects.py`: regenerate static project and featured selections after editing curated metadata. Static checks detect drift.
-- `blog/`: permanent local articles and the existing connected publishing interface. Local articles remain available if remote posts cannot load.
+- `blog/`: permanent local articles and the existing connected publishing interface. Local articles remain available if remote posts cannot load. `blog/format.js` turns Markdown-style or plain-text posts into headings, lists and links; HTML posts pass through unchanged.
 - `assets/Joseph-Adeleke-current.pdf`: the linked, current two-page CV. Historical PDFs remain archived.
 - `scripts/build_resume.py`: regenerate the current PDF from the verified web profile. Install `scripts/requirements-resume.txt` first. Update the build date when changing the document, then render and visually check both pages.
 - `assets/social-card.svg` and `assets/social-card.png`: source and rendered sharing artwork. Rebuild with `node scripts/build_social_card.cjs` after research-profile changes.

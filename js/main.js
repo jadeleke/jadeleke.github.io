@@ -433,7 +433,8 @@
         const repoURL = safeURL(repo.html_url);
         title.append(repoURL ? externalLink(repoURL, repo.name || 'Repository') : element('span', '', repo.name || 'Repository'));
         header.append(title);
-        card.append(header, element('p', 'muted repo-desc', repo.description || 'Explore the source and project documentation on GitHub.'));
+        card.append(header);
+        if (repo.description) card.append(element('p', 'muted repo-desc', repo.description));
         if (curated) {
           const tags = element('div', 'tag-strip');
           repo.topics.forEach(tag => tags.append(element('span', 'tag-pill', tag)));
@@ -447,8 +448,8 @@
             language.append(dot, document.createTextNode(String(repo.language)));
             stats.append(language);
           }
-          if (Number.isFinite(repo.stargazers_count) && repo.stargazers_count > 0) stats.append(element('span', 'repo-stat', `${repo.stargazers_count} stars`));
-          if (Number.isFinite(repo.forks_count) && repo.forks_count > 0) stats.append(element('span', 'repo-stat', `${repo.forks_count} forks`));
+          if (Number.isFinite(repo.stargazers_count) && repo.stargazers_count > 0) stats.append(element('span', 'repo-stat', `${repo.stargazers_count} ${repo.stargazers_count === 1 ? 'star' : 'stars'}`));
+          if (Number.isFinite(repo.forks_count) && repo.forks_count > 0) stats.append(element('span', 'repo-stat', `${repo.forks_count} ${repo.forks_count === 1 ? 'fork' : 'forks'}`));
           const updated = new Date(repo.updated_at);
           if (repo.updated_at && !Number.isNaN(updated.getTime())) stats.append(element('span', 'repo-stat', `Updated ${updated.toLocaleDateString('en-GB', { month: 'short', day: 'numeric', year: 'numeric' })}`));
           card.append(stats);
@@ -513,10 +514,13 @@
     applyFilters();
 
     // The saved snapshot can paint first, but it never prevents a fresh GitHub request.
+    const curatedDescriptions = new Map(curatedSelections.map(item => [item.repo.toLowerCase(), item.description]));
     function ownedRepositories(data) {
       if (!Array.isArray(data)) return [];
       return data.filter(repo => repo && typeof repo.name === 'string' && safeURL(repo.html_url) && !repo.fork && !repo.archived)
-        .sort((a, b) => (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0)
+        .map(repo => repo.description ? repo : { ...repo, description: curatedDescriptions.get(repo.html_url.toLowerCase()) })
+        // Described work first, then the most recently updated.
+        .sort((a, b) => Boolean(b.description) - Boolean(a.description)
           || (Date.parse(b.updated_at) || 0) - (Date.parse(a.updated_at) || 0));
     }
     function snapshotLabel(meta) {

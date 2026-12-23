@@ -1,7 +1,7 @@
 // Only this site's public, versioned assets belong in this cache.
 const CACHE_PREFIX = 'jadeleke-site-';
-const ASSET_VERSION = '20261217-3';
-const CACHE_NAME = `${CACHE_PREFIX}v31`;
+const ASSET_VERSION = '20261223-1';
+const CACHE_NAME = `${CACHE_PREFIX}v32`;
 const LEGACY_CACHES = new Set(['site-cache-v21', 'site-cache-v22', 'site-cache-v23', 'site-cache-v24']);
 const ASSETS = [
   '/',
@@ -28,6 +28,9 @@ const ASSETS = [
   '/blog/',
   '/blog/index.html',
   '/blog/blog.css',
+  '/blog/posts/openmed-mlops-kubeflow-mlflow-kubernetes.html',
+  '/blog/posts/building-health-sentinel-health-connect-wellness-monitor.html',
+  '/blog/posts/loop-engineering-reliable-ai-agent-loops.html',
   '/blog/posts/hello-mlops.html',
   '/blog/posts/devops-mlops-oracle-linux.html',
   '/data/featured.json',

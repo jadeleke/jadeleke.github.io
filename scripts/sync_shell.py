@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSET_VERSION = "20261217-3"
+ASSET_VERSION = "20261223-1"
 
 
 def sync(check=False):

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../../js/theme.js?v=20261223-1"></script>
+  <meta name="description" content="Loop engineering shifts AI work from one-off prompts to repeatable systems that trigger, act, verify, escalate, and learn from feedback.">
+  <meta name="author" content="Joseph Adeleke">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Loop Engineering: Designing Feedback Loops for Reliable AI Agents | Joseph Adeleke</title>
+  <link rel="canonical" href="https://jadeleke.github.io/blog/posts/loop-engineering-reliable-ai-agent-loops.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/main.css?v=20261223-1">
+  <link rel="stylesheet" href="../blog.css?v=20261223-1">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta property="og:title" content="Loop Engineering: Designing Feedback Loops for Reliable AI Agents | Joseph Adeleke">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Joseph Adeleke">
+  <meta property="og:image" content="https://jadeleke.github.io/assets/social-card.png?v=20261217">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="Loop engineering shifts AI work from one-off prompts to repeatable systems that trigger, act, verify, escalate, and learn from feedback.">
+  <meta property="og:url" content="https://jadeleke.github.io/blog/posts/loop-engineering-reliable-ai-agent-loops.html">
+  <meta property="article:published_time" content="2026-07-10">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Loop Engineering: Designing Feedback Loops for Reliable AI Agents", "datePublished": "2026-07-10", "author": {"@type": "Person", "name": "Joseph Adeleke", "url": "https://jadeleke.github.io/"}, "mainEntityOfPage": "https://jadeleke.github.io/blog/posts/loop-engineering-reliable-ai-agent-loops.html", "image": "https://jadeleke.github.io/assets/social-card.png"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../../index.html" aria-label="Joseph Adeleke, home">
+        <span class="brand-icon" aria-hidden="true">ja.</span>
+        <span class="brand-name">Joseph Adeleke<small>RESEARCH &amp; ENGINEERING</small></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul id="primary-menu" class="menu">
+          <li><a href="../../research.html">Research</a></li>
+          <li><a href="../../projects.html">Work</a></li>
+          <li><a href="../../experience.html">Experience</a></li>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../blog/">Writing</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+          <li>
+            <details class="nav-explore">
+              <summary>Explore <span aria-hidden="true">+</span></summary>
+              <ul class="explore-menu">
+                <li><a href="../../resume.html">Résumé</a></li>
+                <li><a href="../../education.html">Education</a></li>
+                <li><a href="../../certificates.html">Credentials</a></li>
+                <li><a href="../../skills.html">Skills</a></li>
+                <li><a href="../../featured.html">Featured projects</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <span class="menu-toggle-box" aria-hidden="true"><span class="menu-toggle-line"></span><span class="menu-toggle-line"></span></span>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="section">
+    <div class="container post-container">
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article>
+        <header class="post-header">
+          <div class="blog-tags">
+            <span class="tag">AI Agents</span>
+            <span class="tag">Loop Engineering</span>
+            <span class="tag">MLOps</span>
+            <span class="tag">Automation</span>
+            <span class="tag">DevOps</span>
+          </div>
+          <h1 class="post-title">Loop Engineering: Designing Feedback Loops for Reliable AI Agents</h1>
+          <div class="post-meta">
+            <time datetime="2026-07-10">Published 10 July 2026</time>
+          </div>
+        </header>
+
+        <div class="post-content">
+<p>AI agents are getting better at doing real work: writing code, triaging tickets, researching topics, updating docs, and coordinating across tools. But the practical bottleneck is no longer only the prompt. The bottleneck is the loop around the agent.</p>
+<p>Loop engineering is the discipline of designing that loop: what triggers the agent, what context it receives, what tools it can use, how its work is verified, when a human should step in, and how feedback improves the next run.</p>
+<p>In other words, the agent is not the whole product. The loop is.</p>
+<h2>From prompt engineering to loop engineering</h2>
+<p>Prompt engineering is still useful, but it is incomplete for production work. A prompt can ask a model to perform a task once. A loop keeps the task moving until it reaches a verified stopping point.</p>
+<p>A strong loop answers questions like:</p>
+<ul>
+  <li>What starts the work?</li>
+  <li>What does success mean?</li>
+  <li>What context is trusted?</li>
+  <li>What tools can the agent call?</li>
+  <li>What checks must pass before output is accepted?</li>
+  <li>What should happen when the agent is uncertain?</li>
+  <li>What gets recorded so the next run improves?</li>
+</ul>
+<p>This is why loop engineering matters. It turns AI use from isolated interactions into repeatable systems.</p>
+<h2>A practical loop model</h2>
+<p>A useful agent loop has seven parts:</p>
+<ol>
+  <li>Trigger: a schedule, webhook, issue, chat message, ticket, or human request.</li>
+  <li>Goal: the explicit outcome the loop is allowed to pursue.</li>
+  <li>Context: the scoped repo, docs, policy, data, memory, and constraints.</li>
+  <li>Action: the model and tool sequence the agent performs.</li>
+  <li>Verification: tests, rubrics, simulations, schema checks, or human review.</li>
+  <li>Escalation: the condition where the loop stops and asks for help.</li>
+  <li>Learning: the trace, failure, or outcome that improves future runs.</li>
+</ol>
+<p>If any of these parts is missing, the agent may still produce output, but the system will be harder to trust.</p>
+<h2>The core idea: verified autonomy</h2>
+<p>The goal is not maximum autonomy. The goal is verified autonomy.</p>
+<p>A loop should be allowed to move fast where the risk is low and the checks are strong. It should slow down or escalate when the risk is high, the context is weak, or the verification result is uncertain.</p>
+<p>For example, a coding agent can safely format files, update docs, or fix a failing unit test if the diff is scoped and the tests pass. But the same agent should not silently modify authentication, billing, permissions, or deployment logic without stronger review.</p>
+<p>Good loops are not just automated. They are bounded.</p>
+<h2>Common loop patterns</h2>
+<h3>Coding agent release loop</h3>
+<p>This loop starts with an issue or change request. The agent reads the acceptance criteria, loads relevant files, makes scoped edits, runs tests, inspects failures, revises, and prepares a pull request.</p>
+<p>Useful gates include:</p>
+<ul>
+  <li>Tests pass.</li>
+  <li>No unrelated files changed.</li>
+  <li>The diff matches the requested scope.</li>
+  <li>Security-sensitive changes require human review.</li>
+</ul>
+<p>The most important design choice is separating the maker from the checker. The agent that wrote the code should not be the only judge of whether the code is safe.</p>
+<h3>Research synthesis loop</h3>
+<p>This loop starts with a research question. The agent searches current sources, extracts claims, checks dates, compares contradictions, drafts a brief, and verifies that key claims have evidence.</p>
+<p>Useful gates include:</p>
+<ul>
+  <li>Every important claim has a source.</li>
+  <li>Source dates are checked.</li>
+  <li>Uncertainty is stated clearly.</li>
+  <li>Low-quality sources are excluded or labeled.</li>
+</ul>
+<p>Research loops are especially sensitive to stale information, so source freshness should be part of the design.</p>
+<h3>Support triage loop</h3>
+<p>This loop classifies incoming support requests, retrieves policy and product context, drafts a response, checks privacy and tone, and escalates risky cases.</p>
+<p>Useful gates include:</p>
+<ul>
+  <li>No sensitive data leakage.</li>
+  <li>Policy match is confirmed.</li>
+  <li>Low-confidence cases are escalated.</li>
+  <li>Customer-facing messages meet tone and accuracy rules.</li>
+</ul>
+<p>The human should not review every low-risk ticket, but the loop must know when to stop.</p>
+<h3>Product feedback loop</h3>
+<p>This loop collects user feedback, support themes, usage analytics, churn reasons, and sales notes. It clusters signals, frames the user problem, proposes experiments, defines success metrics, and records decisions.</p>
+<p>Useful gates include:</p>
+<ul>
+  <li>Signal volume is sufficient.</li>
+  <li>The metric is measurable.</li>
+  <li>The experiment has a time box.</li>
+  <li>The decision is logged.</li>
+</ul>
+<p>This turns feedback into an operating system instead of a backlog graveyard.</p>
+<h2>Design principles</h2>
+<h3>Define the stop condition</h3>
+<p>"Make this better" is not a stop condition. Strong loops need objective completion rules:</p>
+<ul>
+  <li>All named tests pass.</li>
+  <li>The response satisfies a policy rubric.</li>
+  <li>The extracted data matches a schema.</li>
+  <li>A human reviewer approves the external action.</li>
+</ul>
+<p>The stopping rule should be checkable by something other than the agent that produced the work.</p>
+<h3>Keep state outside the conversation</h3>
+<p>Long-running loops need durable state. A run ledger, issue tracker, database row, markdown file, or trace store can record what happened, what failed, what passed, and what should happen next.</p>
+<p>Without durable state, each run starts cold and repeats avoidable mistakes.</p>
+<h3>Put humans at the risk boundary</h3>
+<p>Human review should be placed where judgment and accountability matter:</p>
+<ul>
+  <li>Customer messages</li>
+  <li>Permission changes</li>
+  <li>Destructive operations</li>
+  <li>Financial actions</li>
+  <li>High-impact deployments</li>
+  <li>Legal, medical, HR, or policy-facing content</li>
+</ul>
+<p>Human review everywhere slows the system down. Human review nowhere makes the system unsafe.</p>
+<h3>Treat cost as part of the design</h3>
+<p>Loops can become expensive because retries, tool calls, traces, evaluators, and sub-agents multiply quickly.</p>
+<p>Cost controls should include:</p>
+<ul>
+  <li>Retry budgets</li>
+  <li>Maximum run duration</li>
+  <li>Model routing by risk</li>
+  <li>Cached context packs</li>
+  <li>Early rejection gates</li>
+  <li>Trace sampling for low-risk flows</li>
+</ul>
+<p>A loop that cannot be bounded should not be trusted.</p>
+<h2>Metrics that matter</h2>
+<p>Loop quality should be measured across four dimensions.</p>
+<p>Reliability:</p>
+<ul>
+  <li>Task completion rate</li>
+  <li>Verification pass rate</li>
+  <li>Regression rate</li>
+  <li>Reopen rate</li>
+  <li>Human override rate</li>
+</ul>
+<p>Speed:</p>
+<ul>
+  <li>Time to first useful output</li>
+  <li>Time to verified completion</li>
+  <li>Retry count per task</li>
+  <li>Queue wait time</li>
+</ul>
+<p>Cost:</p>
+<ul>
+  <li>Tokens per completed task</li>
+  <li>Tool calls per completed task</li>
+  <li>Evaluator cost per run</li>
+  <li>Cost per accepted output</li>
+</ul>
+<p>Governance:</p>
+<ul>
+  <li>Trace coverage</li>
+  <li>Sensitive-action approval coverage</li>
+  <li>Policy violation rate</li>
+  <li>Audit log completeness</li>
+</ul>
+<p>The best metric is not how often an agent acts alone. It is how often the loop completes useful work without violating its gates.</p>
+<h2>A 30-60-90 day adoption plan</h2>
+<p>First 30 days:</p>
+<ul>
+  <li>Pick one narrow workflow.</li>
+  <li>Define the trigger, output, stop condition, and escalation rule.</li>
+  <li>Capture traces.</li>
+  <li>Require human approval before external actions.</li>
+  <li>Measure failure categories.</li>
+</ul>
+<p>Days 31-60:</p>
+<ul>
+  <li>Add deterministic checks where possible.</li>
+  <li>Add rubric-based evaluation for subjective output.</li>
+  <li>Set retry and time limits.</li>
+  <li>Separate maker and checker roles.</li>
+  <li>Track cost per completed task.</li>
+</ul>
+<p>Days 61-90:</p>
+<ul>
+  <li>Analyze traces weekly.</li>
+  <li>Convert recurring fixes into playbooks or skills.</li>
+  <li>Add simulation tests for edge cases.</li>
+  <li>Reduce human review only where gates are reliable.</li>
+  <li>Expand to a second workflow after the first proves itself.</li>
+</ul>
+<h2>Conclusion</h2>
+<p>Loop engineering is the next layer of agent engineering. Prompts still matter, but prompts now sit inside larger systems that trigger work, provide context, call tools, verify outputs, route risk, and learn from feedback.</p>
+<p>The teams that get the most value from AI agents will not simply run more agents. They will design better loops: scoped, observable, bounded, verifiable, and connected to real outcomes.</p>
+<p>Sources and further reading:</p>
+<ul>
+  <li>Addy Osmani, Loop Engineering</li>
+  <li>LangChain, The Art of Loop Engineering</li>
+  <li>ADTmag, Loop Engineering Emerges as Developers Put AI Coding Agents on Repeat</li>
+  <li>LangWatch, Loop Engineering Is a Measurement Problem</li>
+</ul>
+        </div>
+      </article>
+      <p class="post-comments-link"><a class="text-link" href="../post.html?slug=loop-engineering-reliable-ai-agent-loops#comments-section">Leave a comment <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-intro">
+          <a class="brand" href="../../index.html"><span class="brand-icon" aria-hidden="true">ja.</span><span class="brand-name">Joseph Adeleke<small>RESEARCH &amp; ENGINEERING</small></span></a>
+          <p>Blockchain security.<br>Adversarial ML &amp; formal verification.<br>Accra, Ghana.</p>
+        </div>
+        <div class="footer-group">
+          <h2>Explore</h2>
+          <ul><li><a href="../../index.html">Home</a></li><li><a href="../../about.html">About</a></li><li><a href="../../research.html">Research</a></li><li><a href="../../blog/">Writing</a></li></ul>
+        </div>
+        <div class="footer-group">
+          <h2>The practice</h2>
+          <ul><li><a href="../../projects.html">Projects</a></li><li><a href="../../featured.html">Featured work</a></li><li><a href="../../experience.html">Experience</a></li><li><a href="../../skills.html">Skills</a></li></ul>
+        </div>
+        <div class="footer-group">
+          <h2>The background</h2>
+          <ul><li><a href="../../education.html">Education</a></li><li><a href="../../certificates.html">Credentials</a></li><li><a href="../../resume.html">Résumé</a></li><li><a href="../../contact.html">Contact</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025–2026 Joseph Adeleke</p><span>BUILT WITH CURIOSITY &amp; INTENTION</span>
+        <div class="footer-utilities">
+          <a href="https://github.com/jadeleke" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+          <a href="https://www.linkedin.com/in/joseph-adeleke-msc-27b433149/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+          <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path class="pause-lines" d="M6 5v6m4-6v6"/></svg><span data-motion-label>Motion on</span></button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js?v=20261223-1" defer></script>
+  <script src="../../js/animation.js?v=20261223-1" defer></script>
+</body>
+</html>
