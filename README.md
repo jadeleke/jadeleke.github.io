@@ -4,7 +4,7 @@ A static personal website for Joseph Adeleke, PhD student in Computer Science, D
 
 ## Design
 
-- Editorial paper/forest palette, light and dark themes.
+- Academic navy and blue palette with serif display type, light and dark themes.
 - Research-led homepage presenting an intended PhD specialisation in Blockchain Security, Adversarial Machine Learning and Formal Verification.
 - Dedicated research, biography, experience, education, credentials, projects, skills, writing, contact, and resume pages.
 - Progressive scroll reveals, reading progress, persistent motion pause control, and reduced-motion support.
@@ -40,12 +40,14 @@ Browser checks cover 320px mobile through 1440px desktop, both themes, keyboard 
 - `research.html`: academic direction and research interests.
 - `openmed.html`: an evidence-led educational project brief, with source and reproduction links.
 - `css/main.css`: shared tokens, layouts, components, responsive styles, motion rules.
-- `css/projects.css` and `blog/blog.css`: page-specific styles.
+- `css/home.css`, `css/projects.css` and `blog/blog.css`: page-specific styles.
+- `js/figures.js`: animated research figures (homepage and Research page), with pause controls and still versions for reduced motion.
 - `js/theme.js`: appearance applied before paint.
 - `js/main.js`: navigation, projects, featured work, workflow controls, credentials, email copying.
 - `js/animation.js`: progressive motion and preferences.
 - `data/featured.json`: 16 source-verified curated selections. `data/repos-cache.json` and `data/repos-cache-meta.json` hold a dated public snapshot while the browser refreshes live metadata. The verified snapshot contains 44 non-fork, non-archived repositories. All matching repositories remain searchable; Show more reveals additional results.
 - `scripts/refresh_repos.py`: refresh the public GitHub snapshot.
+- `scripts/build_chain.py`: rebuild the homepage career hash chain after editing its entries. Static checks detect drift.
 - `scripts/build_projects.py`: regenerate static project and featured selections after editing curated metadata. Static checks detect drift.
 - `blog/`: permanent local articles and the existing connected publishing interface. Local articles remain available if remote posts cannot load. `blog/format.js` turns Markdown-style or plain-text posts into headings, lists and links; HTML posts pass through unchanged.
 - `assets/Joseph-Adeleke-current.pdf`: the linked, current two-page CV. Historical PDFs remain archived.

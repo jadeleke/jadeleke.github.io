@@ -6,6 +6,7 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 from sync_shell import sync
 from build_projects import build as check_projects
+from build_chain import build as check_chain
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +35,7 @@ class Document(HTMLParser):
 def check():
     sync(check=True)
     check_projects(check=True)
+    check_chain(check=True)
     pages = [*ROOT.glob("*.html"), *ROOT.glob("blog/*.html"), *ROOT.glob("blog/posts/*.html")]
     docs = {p: Document(p.read_text(encoding="utf-8")) for p in pages}
     errors = []
