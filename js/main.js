@@ -11,7 +11,7 @@
     button.innerHTML = icons[mode];
     button.setAttribute('aria-label', 'Switch to ' + (mode === 'light' ? 'dark' : 'light') + ' theme');
     button.title = button.getAttribute('aria-label');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'light' ? '#f5f3ed' : '#111c19');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'light' ? '#fbfcff' : '#0a1022');
   }
   update();
   window.addEventListener('themechange', update);

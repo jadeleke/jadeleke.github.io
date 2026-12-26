@@ -4,7 +4,6 @@
 
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const toggle = document.getElementById('motion-toggle');
   const header = document.querySelector('.site-header');
   const progress = document.querySelector('.reading-progress');
@@ -13,7 +12,6 @@
   let userPaused = false;
   let revealObserver;
   let scrollFrame = 0;
-  let pointerFrame = 0;
 
   try {
     userPaused = localStorage.getItem('motion-paused') === 'true';
@@ -116,26 +114,6 @@
   window.addEventListener('resize', scheduleScroll, { passive: true });
   window.addEventListener('load', scheduleScroll, { once: true });
   updateScroll();
-
-  document.querySelectorAll('.workflow-panel').forEach(panel => {
-    panel.addEventListener('pointermove', event => {
-      if (!finePointer.matches || !motionAllowed() || pointerFrame) return;
-      const x = event.clientX;
-      const y = event.clientY;
-      pointerFrame = requestAnimationFrame(() => {
-        pointerFrame = 0;
-        const bounds = panel.getBoundingClientRect();
-        panel.style.setProperty('--pointer-x', `${x - bounds.left}px`);
-        panel.style.setProperty('--pointer-y', `${y - bounds.top}px`);
-      });
-    }, { passive: true });
-    panel.addEventListener('pointerleave', () => {
-      if (pointerFrame) cancelAnimationFrame(pointerFrame);
-      pointerFrame = 0;
-      panel.style.removeProperty('--pointer-x');
-      panel.style.removeProperty('--pointer-y');
-    });
-  });
 
   function updateVisibility() {
     root.dataset.pageHidden = String(document.hidden);

@@ -44,3 +44,8 @@
  .projects-page .section-title { font-size: 2.8rem; }
  .projects-page .repo-card, .projects-page .test-card { padding: 21px; }
 }
+.project-section-title { font-weight: 500; }
+.flagship-badge, .test-badge, .search-wrapper label { font: 600 .95rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
+.projects-page .repo-title { font-size: 1.32rem; }
+.page-sections a, .filter-pill, .projects-page .repo-actions .btn { font-size: 1rem; }
+#projects-count { font: 1rem var(--sans); }
